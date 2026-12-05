@@ -42,9 +42,9 @@ $PY <skill>/scripts/convert.py <work>/ref/ref.wav <work>/gem <work>/me
 $PY <skill>/scripts/qc.py <work>/lines.json <work>/ref/ref_raw.wav <work>/me
 ```
 
-- `gemini_tts.py` resumes (skips existing files), waits out per-minute limits, and moves to the next model when one hits its **daily free quota (10 requests/day per model)**: `gemini-3.8-flash-tts → gemini-3.1-flash-tts-preview → gemini-2.5-flash-preview-tts → gemini-2.5-pro-preview-tts` (override with `GEM_MODELS`). ~40 free lines a day in total. If all are spent, say so; billing in AI Studio removes the limit.
+- `gemini_tts.py` resumes (skips existing files), waits out per-minute limits, and moves to the next model when one hits its **daily free quota (10 requests/day per model)**: `gemini-3.8-flash-tts → gemini-3.8-flash-lite-tts → gemini-3.1-flash-tts-preview → gemini-2.5-pro-preview-tts → gemini-2.5-flash-preview-tts` (override with `GEM_MODELS`). ~50 free lines a day in total. The two 3.8 models carry the dialect best; the user heard lines from `gemini-2.5-flash-preview-tts` as فصحى, so it comes last; tell the user which lines came from a 2.5 model (see `models.json`). If all are spent, say so; billing in AI Studio removes the limit (about US$0.02 per 80-second reel).
 - It also cuts the **~170 ms noise burst gemini-3.8 appends to every clip**, the "weird sound at the end of each sentence" the user heard. The cut only fires when the tail is 8 dB louder than the speech, so a real last word is kept.
-- `qc.py` prints, per line, what Whisper heard, word match, voice similarity (cosine vs his sample; 0.82-0.89 is normal), and loud tails. Redo every `REDO` line and look at `CHECK` lines: delete the bad `gem/NN.wav` and/or `me/NN.wav`, reword if Gemini itself said it wrong (e.g. add `انت`, or a shadda/kasra on one word), and rerun steps 3 for those ids (`convert.py ... 05 13`). VC sometimes blurs one word (seen: `دماغية` → `دمارية` with a short sample); if it persists after 2 tries keep the best take and tell the user the timestamp to listen to.
+- `qc.py` prints, per line, what Whisper heard, word match, voice similarity (cosine vs his sample; 0.82-0.89 is normal), and loud tails. Redo every `REDO` line and look at `CHECK` lines: delete the bad `gem/NN.wav` and/or `me/NN.wav`, reword if Gemini itself said it wrong (e.g. add `انت`, or a shadda/kasra on one word), and rerun steps 3 for those ids (`convert.py ... 05 13`). VC sometimes blurs one word (seen: `دماغية` → `دمارية` with a short sample); rewording around a word that keeps breaking works better than retrying: `تنقذ` was heard as `تنقص`, fixed with `تفرق بين الحياة والموت`; `الإسعاف` came out `الإسعار`, fixed with `كلّم الإسعاف`. If it persists after 2 tries keep the best take and tell the user the timestamp to listen to.
 - Whisper is only a proxy: Claude cannot hear. Always send the user a short sample (first line) before doing a whole video, and ask him to listen to the flagged spots.
 
 ## 4. Tidy for the edit
@@ -56,7 +56,7 @@ Trims edge silence, shortens pauses over 0.28 s, light compression, 20/40 ms fad
 
 ## Mixing it into a video
 
-Keep transition sound effects well under the voice: in the stroke reel, whooshes at 0.35 gain peaked near 0 dBFS, louder than the voice, and landed right after every sentence. Use ~0.1 gain, lowpass ~7 kHz and a limiter on the SFX bus; duck music under the voice; master to about -14 LUFS for Reels.
+Keep transition sound effects well under the voice: in the stroke reel, whooshes at 0.35 gain peaked near 0 dBFS, louder than the voice, and landed right after every sentence. Use ~0.1 gain, lowpass ~7 kHz and a limiter on the SFX bus; keep the music bed about 15-17 dB under the converted voice (measured in the pauses) and duck it while he speaks: the user said the music was louder than his voice when it was only 5 dB under. Master the final file to about -14 LUFS for Reels by running loudnorm again after mixing.
 
 ## Fallbacks
 - No Gemini key: `edge-tts` with `ar-EG-ShakirNeural` (male) or `ar-EG-SalmaNeural`, then the same convert/QC steps (lower similarity ~0.80, less clear).
