@@ -5,7 +5,7 @@ Writes <out_dir>/<id>.wav (24 kHz mono), skips files that exist, cuts the noise 
 append at the end, and falls through to the next model when one hits its daily free quota."""
 import json, sys, os, base64, subprocess, urllib.request, urllib.error, time, re
 import numpy as np
-MODELS = os.environ.get('GEM_MODELS', 'gemini-3.8-flash-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts,gemini-2.5-pro-preview-tts').split(',')
+MODELS = os.environ.get('GEM_MODELS', 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview,gemini-2.5-pro-preview-tts,gemini-2.5-flash-preview-tts').split(',')
 URL = 'https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent'
 dead = set()
 
