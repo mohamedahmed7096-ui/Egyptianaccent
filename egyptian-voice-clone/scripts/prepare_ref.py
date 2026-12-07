@@ -1,8 +1,8 @@
 """Clean the user's voice sample into ref.wav for voice conversion and report whether it is usable.
 usage: prepare_ref.py <recording> <out_dir>"""
-import sys, subprocess, json, numpy as np
+import sys, os, subprocess, json, numpy as np
 src, out = sys.argv[1], sys.argv[2]
-subprocess.run(['mkdir', '-p', out], check=True)
+os.makedirs(out, exist_ok=True)
 raw = f'{out}/ref_raw.wav'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-ac', '1', '-ar', '24000', raw], check=True)
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', raw, '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
