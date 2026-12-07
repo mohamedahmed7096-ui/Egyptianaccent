@@ -33,6 +33,8 @@ conversion only changes the timbre, so the dialect survives.
 
 ## Install
 
+> These steps are for people who have a license from the author. See [License](#license).
+
 Copy the `egyptian-voice-clone` folder into your agent's skills folder:
 
 ```bash
@@ -103,7 +105,8 @@ Google Gemini TTS for the Egyptian speech. Each keeps its own license and terms.
 
 ## License
 
-[MIT](LICENSE) for the code and instructions in this repository.
+**All rights reserved.** This repository is published to be viewed only. Copying, installing, modifying,
+selling or redistributing it, in whole or in part, needs written permission. See [LICENSE](LICENSE).
 
 Use it only with your own voice, or with the clear permission of the person whose voice it is.
 
@@ -131,6 +134,8 @@ Use it only with your own voice, or with the clear permission of the person whos
 
 ### التسطيب
 
+> الخطوات دي للي واخد إذن من صاحب السكيل بس. شوف [الحقوق](#الحقوق).
+
 انسخ فولدر `egyptian-voice-clone` جوه فولدر السكيلات (`~/.claude/skills/` في Claude Code)، وبعدين:
 
 - حط المفتاح في متغير `GEMINI_API_KEY`، أو في ملف `~/.config/egy-voice/gemini_key`.
@@ -146,3 +151,7 @@ Use it only with your own voice, or with the clear permission of the person whos
 - لو كلمة فضلت تطلع غلط، غيّر صياغة الجملة بدل ما تعيدها.
 - الحصة المجانية حوالي 50 جملة في اليوم. لو فعلت الدفع في AI Studio، الريل كله بحوالي ‎$0.02‎.
 - استخدمه بصوتك انت بس، أو بصوت حد موافق.
+
+### الحقوق
+
+كل الحقوق محفوظة. ممنوع نسخ السكيل أو تسطيبه أو تعديله أو بيعه أو نشره من غير إذن مكتوب. التفاصيل في [LICENSE](LICENSE).
