@@ -101,6 +101,10 @@ $PY $S/finish.py work/me work/final --join work/voiceover.wav --gap 0.4
 [Resemblyzer](https://github.com/resemble-ai/Resemblyzer) for voice similarity,
 Google Gemini TTS for the Egyptian speech. Each keeps its own license and terms.
 
+## License
+
+[MIT](LICENSE) for the code and instructions in this repository.
+
 Use it only with your own voice, or with the clear permission of the person whose voice it is.
 
 ---
